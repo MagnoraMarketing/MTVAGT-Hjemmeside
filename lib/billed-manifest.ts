@@ -18,3 +18,23 @@ export const BILLEDER: Record<string, string> = {
   "tekstur-hivis": "/img/tekstur-hivis.jpg",
   "tryghedsvagt-bosted": "/img/tryghedsvagt-bosted.jpg"
 };
+
+// Originalbredde pr. billede — bruges af lib/billed-loader.ts.
+export const BILLED_BREDDER: Record<string, number> = {
+  "butiksvagt-interior": 1200,
+  "event-vagt": 1600,
+  "fastvagt-adresse-nat": 1200,
+  "hero-byggeplads-nat": 1920,
+  "kommune-vagt-dag": 1600,
+  "materiel-lager": 1200,
+  "medlem-dansk-industri-mark": 690,
+  "medlem-dansk-industri": 690,
+  "mtvagt-skjold": 646,
+  "portvagt-daggry": 1600,
+  "rundering-koeretoej-nat": 1600,
+  "team-briefing": 1600,
+  "tekstur-floodlight": 1680,
+  "tekstur-hegn": 1680,
+  "tekstur-hivis": 1680,
+  "tryghedsvagt-bosted": 1200
+};

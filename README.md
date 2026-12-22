@@ -29,8 +29,21 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deployment: Cloudflare Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sitet er en statisk eksport (`output: "export"`) og bygges af Cloudflare Pages fra GitHub:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Push til `main` → produktion. Øvrige branches og pull requests → preview-adresse.
+- Build command: `npm run build`. Output: `out`. Node-version: se `.nvmrc`.
+- Lokal test af den færdige udgave: `npm run build && npm start`.
+
+| Hvad | Hvor |
+| --- | --- |
+| Redirects | `lib/redirects.ts` (skrives til `public/_redirects` ved build) |
+| HTTP-headers | `public/_headers` |
+| Billedstørrelser | `scripts/gen-billeder.ts` + `lib/billed-loader.ts` |
+
+Valgfrie variabler (sættes i Pages under Settings → Variables, og kræver nyt build):
+`NEXT_PUBLIC_WEB3FORMS_KEY` (kontaktformularens offentlige nøgle) og `INDEXNOW_KEY`.
+
+Hovedadressen er `https://www.mtvagt.dk` (`lib/site.ts`).

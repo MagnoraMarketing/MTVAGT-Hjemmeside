@@ -7,6 +7,7 @@ import { RulleFremgang } from "@/components/RulleFremgang";
 import { MobilAppNav } from "@/components/MobilAppNav";
 import { GlatRul } from "@/components/GlatRul";
 import { MuseLys } from "@/components/MuseLys";
+import { SITE } from "@/lib/site";
 import { JsonLd, localBusinessLd, websiteLd } from "@/components/JsonLd";
 
 // Grotesk til overskrifter
@@ -24,7 +25,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mtvagt.dk"),
+  metadataBase: new URL(SITE.url),
   title: {
     default: "MT Vagt — Autoriseret vagtselskab i Fredericia & trekantsområdet",
     template: "%s | MT Vagt",

@@ -4,6 +4,9 @@ import { alleIndlaeg } from "@/content/blog";
 import { byer } from "@/content/byer";
 import { SITE } from "@/lib/site";
 
+// Kræves af statisk eksport.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const nu = new Date();
   const statiske = [

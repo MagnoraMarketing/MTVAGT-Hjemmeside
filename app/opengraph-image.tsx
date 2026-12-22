@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { virksomhed } from "@/content/virksomhed";
 
-export const runtime = "edge";
+// Genereres ved build (statisk eksport).
+export const dynamic = "force-static";
 export const alt = "MT Vagt — autoriseret vagtselskab i trekantsområdet";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -49,8 +50,17 @@ export default function OgBillede() {
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02 }}>
             Tryghed hele døgnet
           </div>
-          <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02 }}>
-            i <span style={{ color: "#d42233" }}>trekantsområdet</span>
+          <div
+            style={{
+              display: "flex",
+              gap: 20,
+              fontSize: 84,
+              fontWeight: 800,
+              lineHeight: 1.02,
+            }}
+          >
+            <span>i</span>
+            <span style={{ color: "#d42233" }}>trekantsområdet</span>
           </div>
         </div>
 
@@ -63,7 +73,7 @@ export default function OgBillede() {
             color: "#c9d0d6",
           }}
         >
-          <div style={{ fontWeight: 700 }}>
+          <div style={{ display: "flex", fontWeight: 700 }}>
             MT<span style={{ color: "#d42233" }}>vagt</span>
           </div>
           <div>{virksomhed.telefon.visning}</div>

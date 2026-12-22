@@ -90,7 +90,7 @@ export async function sendKontakt(
   };
 
   // Web3Forms-nøgle (offentlig form-nøgle — trygt at ligge i koden).
-  // Kan overstyres med miljøvariablen WEB3FORMS_KEY i Vercel.
+  // Kan overstyres med miljøvariablen WEB3FORMS_KEY.
   const web3key =
     process.env.WEB3FORMS_KEY || "ffd8ba99-a00c-4535-9932-b7fc191a3c79";
 
