@@ -1,42 +1,15 @@
 import type { NextConfig } from "next";
-import { ydelser } from "./content/ydelser";
+import { BILLED_STOERRELSER, ENHEDS_BREDDER } from "./lib/billed-stoerrelser";
 
-// 301-redirects fra de gamle Joomla-stier til de nye slugs.
-const gamleYdelser = ydelser
-  .filter((y) => y.gammelSlug)
-  .map((y) => ({
-    source: `/vi-tilbyder/${y.gammelSlug}`,
-    destination: `/vi-tilbyder/${y.slug}`,
-    permanent: true,
-  }));
-
+// Statisk eksport til Cloudflare Pages (mappen out/).
+// Redirects ligger i lib/redirects.ts, HTTP-headers i public/_headers.
 const nextConfig: NextConfig = {
+  output: "export",
   images: {
-    formats: ["image/avif", "image/webp"],
-  },
-  async redirects() {
-    return [
-      ...gamleYdelser,
-      // Gamle Joomla-menupunkter → nye stier
-      { source: "/om-mtvagt.html", destination: "/om-mtvagt", permanent: true },
-      { source: "/kontakt.html", destination: "/kontakt", permanent: true },
-      {
-        source: "/ledige-stillinger.html",
-        destination: "/ledige-stillinger",
-        permanent: true,
-      },
-      {
-        source: "/privatlivs-politik.html",
-        destination: "/privatlivs-politik",
-        permanent: true,
-      },
-      // Gammelt Joomla-billedsti for ISO-certifikatet → ny /docs-sti
-      {
-        source: "/images/ISO_Certificat_MT_Vagt.pdf",
-        destination: "/docs/ISO_Certificat_MT_Vagt.pdf",
-        permanent: true,
-      },
-    ];
+    loader: "custom",
+    loaderFile: "./lib/billed-loader.ts",
+    deviceSizes: ENHEDS_BREDDER,
+    imageSizes: BILLED_STOERRELSER,
   },
 };
 
